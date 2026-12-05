@@ -77,9 +77,9 @@ def display_instructions():
     print("At the end, you will receive your official O.W.L. grade!\n")
 
 
-def ask_question(number, total, item):
-    """Display one question with dynamic numbering, validate A-D input, and return True if correct."""
-    print(f"Question {number} of {total}: {item['question']}")
+def ask_question(item):
+    """Display one question, validate A-D input, and return True if correct."""
+    print(item["question"])
     for option in item["options"]:
         print(f"  {option}")
 
@@ -137,9 +137,8 @@ def main():
         score = 0
         total = len(quiz_questions)
 
-        # Dynamically number each question 1..total after shuffling
-        for number, item in enumerate(quiz_questions, start=1):
-            if ask_question(number, total, item):
+        for item in quiz_questions:
+            if ask_question(item):
                 score += 1
 
         grade, message = calculate_owl_grade(score, total)
